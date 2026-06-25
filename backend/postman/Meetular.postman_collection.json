@@ -1,0 +1,552 @@
+{
+	"info": {
+		"_postman_id": "e0ac3304-1eed-4a3d-a7e0-678800761eb7",
+		"name": "Meetular",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43173134"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "session",
+					"item": [
+						{
+							"name": "check-session",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/check-session",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"check-session"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "refresh-access-token",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"// Parse the response body\r",
+											"let response = pm.response.json();\r",
+											"\r",
+											"// Check if the accessToken exists in the response\r",
+											"if (response && response.accessToken ) {\r",
+											"    // Set the accessToken as a Postman variable\r",
+											"    pm.environment.set(\"accessToken\", response.accessToken);\r",
+											"} else {\r",
+											"    console.log(\"Access Token not found in response.\");\r",
+											"}\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{host}}/auth/refresh-access-token",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"auth",
+										"refresh-access-token"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"auth": {
+						"type": "bearer",
+						"bearer": [
+							{
+								"key": "token",
+								"value": "{{refreshToken}}",
+								"type": "string"
+							}
+						]
+					},
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"packages": {},
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"packages": {},
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "signup",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Parse the response body\r",
+									"let response = pm.response.json();\r",
+									"\r",
+									"// Check if the accessToken exists in the response\r",
+									"if (response && response.accessToken && response.refreshToken) {\r",
+									"    // Set the accessToken as a Postman variable\r",
+									"    pm.environment.set(\"accessToken\", response.accessToken);\r",
+									"    pm.environment.set(\"refreshToken\", response.refreshToken);\r",
+									"} else {\r",
+									"    console.log(\"Access Token not found in response.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fullName\":\"Manish Mahto\",\r\n    \"email\":\"{{email}}\",\r\n    \"password\":\"Secure12!\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/auth/signup",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"auth",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Parse the response body\r",
+									"let response = pm.response.json();\r",
+									"\r",
+									"// Check if the accessToken exists in the response\r",
+									"if (response && response.accessToken && response.refreshToken) {\r",
+									"    // Set the accessToken as a Postman variable\r",
+									"    pm.environment.set(\"accessToken\", response.accessToken);\r",
+									"    pm.environment.set(\"refreshToken\", response.refreshToken);\r",
+									"} else {\r",
+									"    console.log(\"Access Token not found in response.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    // \"identifier\": \"{{email}}\",\r\n    \"identifier\": \"ManishMahto\",\r\n    \"password\":\"Secure12!\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/auth/signin",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"auth",
+								"signin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "signout",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.environment.get(\"accessToken\")) {\r",
+									"    pm.environment.set(\"accessToken\",\"\");\r",
+									"    pm.environment.set(\"refreshToken\",\"\");\r",
+									"    console.log(\"Access token and Refresh token removed from environment\");\r",
+									"} else {\r",
+									"    console.log(\"No access token found to remove\");\r",
+									"}\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/auth/signout",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"auth",
+								"signout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "send/resend otp",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let response = pm.response.json();\r",
+									"if (response && response.otp) {\r",
+									"    pm.environment.set(\"otp\", response.otp);\r",
+									"} else {\r",
+									"    console.log(\"OTP not found in response.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fullName\":\"Manish Mahto\",\r\n    \"email\":\"{{email}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/auth/send/otp",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"auth",
+								"send",
+								"otp"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "profile",
+			"item": [
+				{
+					"name": "set/update-profile",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"fullName\": \"John Doe\",\r\n//   \"dob\": \"1990-05-04\",\r\n//   \"gender\": \"Male\", // ['Male','Female','Other']\r\n  \"profileImage\": \"https://example.com/profile.jpg\"\r\n//   \"summarizerLanguage\": \"EN\",\r\n//   \"translatorLanguage\": \"EN\"\r\n}\r\n\r\n// For updating \r\n// {\r\n//   \"fullName\": \"Sohn\",\r\n// }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/profile",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-profile",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/profile",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"profile"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "language",
+			"item": [
+				{
+					"name": "add-language",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\":\"English\",\r\n    \"code\":\"EN\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/language",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"language"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-languages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/language",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"language"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update-language",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"languageId\": \"68175a63a78758a346a79f72\", \r\n  \"updateData\": {\r\n    \"name\": \"Hindi\",\r\n    \"code\": \"HI\"\r\n  }\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/language",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"language"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete-language",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/language?languageId=68175f292c05e9ae3266924a",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"language"
+							],
+							"query": [
+								{
+									"key": "languageId",
+									"value": "68175f292c05e9ae3266924a"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "room",
+			"item": [
+				{
+					"name": "create-room",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/room",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"room"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-room",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/room?roomId=coZGgFj6kkHK",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"room"
+							],
+							"query": [
+								{
+									"key": "roomId",
+									"value": "coZGgFj6kkHK"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "test",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{host}}",
+					"host": [
+						"{{host}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{accessToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}

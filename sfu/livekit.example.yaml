@@ -1,0 +1,19 @@
+port: 7880
+rtc:
+  port_range_start: 20000
+  port_range_end: 20200
+  use_external_ip: true
+
+keys:
+  # Generate your own key pair with:
+  #   docker run --rm livekit/livekit-server generate-keys
+  # The format is:  API_KEY : SECRET_KEY
+  your_api_key_here: your_secret_key_here
+
+room:
+  auto_create: true
+  empty_timeout: 300
+  max_participants: 100
+
+logging:
+  level: info
